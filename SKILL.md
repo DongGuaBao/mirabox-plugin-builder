@@ -9,7 +9,19 @@ description: 使用统一的新版 mirabox-plugin-sdk Node/Web 模板创建或�
 
 ## 模板入口
 
-Node 后端位于 `src/node/index.ts`，Web 后端位于 `src/web/backend/`，PI 位于 `src/web/front/`，业务共享类型位于 `src/share/`。模板随附与锁文件匹配的 SDK 发行包。维护者可运行 `node scripts/sync-template.mjs <模板目录>` 同步独立模板，加 `--check` 核验一致性。完整目录和开发流程见 `references/development-process.md`。修改已有插件时保留其结构，不重复复制模板。
+Node 后端位于 `src/node/index.ts`，Web 后端位于 `src/web/backend/`，PI 位于 `src/web/front/`，业务共享类型位于 `src/share/`。模板随附与锁文件匹配的 SDK 发行包。
+
+模板与参考文档的**唯一来源**是 [mirabox-plugin-sdk](https://github.com/DongGuaBao/mirabox-plugin-sdk)：`templates/base`、`docs/`。本仓库的 `assets/plugin-template/` 和 `references/` 是分发副本，按以下方式同步：
+
+```sh
+# 在 SDK 仓库生成带 vendor SDK 的独立模板
+npm run package:template -- --lock
+# 在本仓库同步模板
+node scripts/sync-template.mjs <sdk>/dist/template/base
+node scripts/sync-template.mjs <sdk>/dist/template/base --check   # 只校验
+```
+
+完整目录和开发流程见 `references/development-process.md`。修改已有插件时保留其结构，不重复复制模板。
 
 ## 使用内置模板时的复用规则
 

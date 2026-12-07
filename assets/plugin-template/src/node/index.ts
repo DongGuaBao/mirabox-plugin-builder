@@ -16,6 +16,12 @@ class ColorAction extends Action {
         this.setImage(this.preview.draw(this.settings, data, plugin.isCraft));
     }
 
+    sendToPlugin({ payload }: StreamDockEvents.SendToPlugin) {
+        if (!plugin.isCraft || !payload.size) return;
+        const image = this.preview.resize(this.settings.color, payload.size);
+        if (image) this.setImage(image);
+    }
+
     getColor() {
         return previewColor(this.settings.color);
     }

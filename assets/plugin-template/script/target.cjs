@@ -98,7 +98,7 @@ function resolveTarget(argv = process.argv, root = path.resolve(__dirname, "../"
         for (const action of manifest.Actions) action.Controllers = ["SecondaryScreen"];
     }
     const pluginName = resolvePluginName(manifest, host);
-    return { host, manifest, pluginName, pluginPath: resolvePluginPath(pluginName, host) };
+    return { host, manifest, pluginName, pluginPath: process.env.MIRABOX_PLUGIN_OUTPUT_DIR ? path.resolve(process.env.MIRABOX_PLUGIN_OUTPUT_DIR, pluginName) : resolvePluginPath(pluginName, host) };
 }
 
 module.exports = { HOSTS, resolveHost, resolvePluginName, resolvePluginPath, getDateYYMMDD, assertCraftGeometry, resolveTarget };

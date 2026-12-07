@@ -24,6 +24,7 @@ function listFiles(directory, relative) {
 const files = [
     ".env.example", ".gitignore", "manifest.json", "package.json", "package-lock.json",
     "tsconfig.json", "tsconfig.ncc.json", "tsconfig.node.json", "tsconfig.web.json", "vite.config.ts",
+    ...(existsSync(join(source, "TESTING.md")) ? ["TESTING.md"] : []),
     dependency.slice(5),
     ...["language", "public", "script", "src"].flatMap(dir => listFiles(source, dir)),
 ];
