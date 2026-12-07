@@ -9,23 +9,35 @@ description: 使用统一的新版 mirabox-plugin-sdk Node/Web 模板创建或�
 
 ## 模板入口
 
-Node 后端位于 `src/node/index.ts`，Web 后端位于 `src/web/backend/`，PI 位于 `src/web/front/`，业务共享类型位于 `src/share/`。模板随附与锁文件匹配的 SDK 发行包。
-
-模板与参考文档的**唯一来源**是 [mirabox-plugin-sdk](https://github.com/DongGuaBao/mirabox-plugin-sdk)：`templates/base`、`docs/`。本仓库的 `assets/plugin-template/` 和 `references/` 是分发副本，按以下方式同步：
+模板**不再随技能打包**，唯一源是 SDK 包里的 `template/`。创建新插件的完整流程：
 
 ```sh
-# 在 SDK 仓库生成带 vendor SDK 的独立模板
-npm run package:template -- --lock
-# 在本仓库同步模板
-node scripts/sync-template.mjs <sdk>/dist/template/base
-node scripts/sync-template.mjs <sdk>/dist/template/base --check   # 只校验
+mkdir com.example.myplugin.sdPlugin
+cd com.example.myplugin.sdPlugin
+npm init -y
+npm install https://github.com/DongGuaBao/mirabox-plugin-sdk
+npx mirabox-plugin-sdk copy-template .
+npm install
+```
+
+`copy-template .` 会把模板合并进当前目录：保留 `npm init` 的包名和已装 SDK 版本、
+保留 `node_modules`，跳过 `node_modules` / `build` / `dist` / `.env`。
+也可以手动复制 `node_modules/mirabox-plugin-sdk/template`。
+
+Node 后端位于 `src/node/index.ts`，Web 后端位于 `src/web/backend/`，PI 位于 `src/web/front/`，业务共享类型位于 `src/share/`。
+
+`references/` 是这些开发文档的正式来源，内容按技能的使用方式组织。SDK 仓库的 `docs/` 是同步出去的副本，方便使用 SDK 的人和工具直接阅读；同步方向是 `references/` → `docs/`，在 SDK 仓库执行：
+
+```sh
+npm run sync-docs
+npm run sync-docs -- --check   # 只校验
 ```
 
 完整目录和开发流程见 `references/development-process.md`。修改已有插件时保留其结构，不重复复制模板。
 
-## 使用内置模板时的复用规则
+## 使用 SDK 模板时的复用规则
 
-以下规则仅适用于使用本技能 `assets/plugin-template/` 内置模板的项目，不要求非模板项目迁移结构：
+以下规则仅适用于使用 SDK `template/` 创建的项目，不要求非模板项目迁移结构：
 
 - **组件优先复用**：自带 `mirabox-plugin-sdk/ui` 的 `Mi*` 组件能满足需求时，优先用于 PI 布局、表单、按钮和提示；缺少对应能力时再补充自定义组件，避免另写一套已有控件和样式。具体组件见 `references/property-inspector.md`。
 - **构建优先扩展**：优先保留原来的 `script/build.cjs` 及配套 `target.cjs`、npm scripts；特殊打包、资源复制和原生依赖处理优先接入原脚本或由其调用辅助脚本，不直接重写或替换构建入口。确实不能复用时，替代实现必须保留原有全部构建语义，包括版本号生成、`-web` / `-node` / `-native` 的独立及组合选择、默认构建、宿主参数、输出与安装行为。以实际模板脚本为准逐项核对，不能只保留同名参数。细节见 `references/development-process.md` 的 Step 7。
