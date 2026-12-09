@@ -10,7 +10,7 @@
 mkdir com.example.myplugin.sdPlugin
 cd com.example.myplugin.sdPlugin
 npm init -y
-npm install https://github.com/DongGuaBao/mirabox-plugin-sdk
+npm install mirabox-plugin-sdk
 npx mirabox-plugin-sdk copy-template .
 npm install
 ```

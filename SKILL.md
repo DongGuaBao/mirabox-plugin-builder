@@ -5,7 +5,7 @@ description: 使用统一的新版 mirabox-plugin-sdk Node/Web 模板创建或�
 
 # StreamDock / MiraBox Craft 插件开发
 
-使用 `assets/plugin-template/` 中的统一模板开发 Node 或 Web 插件。宿主提供 WebSocket 服务并路由消息；后端负责业务和画面，PI 负责当前 Action 的配置。Node 后端可使用 Node API，Web 后端和 PI 使用浏览器 API 及宿主增强能力。
+使用 SDK 包内 `template/` 的统一模板开发 Node 或 Web 插件。宿主提供 WebSocket 服务并路由消息；后端负责业务和画面，PI 负责当前 Action 的配置。Node 后端可使用 Node API，Web 后端和 PI 使用浏览器 API 及宿主增强能力。
 
 ## 模板入口
 
@@ -15,23 +15,16 @@ description: 使用统一的新版 mirabox-plugin-sdk Node/Web 模板创建或�
 mkdir com.example.myplugin.sdPlugin
 cd com.example.myplugin.sdPlugin
 npm init -y
-npm install https://github.com/DongGuaBao/mirabox-plugin-sdk
+npm install mirabox-plugin-sdk
 npx mirabox-plugin-sdk copy-template .
 npm install
 ```
 
 `copy-template .` 会把模板合并进当前目录：保留 `npm init` 的包名和已装 SDK 版本、
 保留 `node_modules`，跳过 `node_modules` / `build` / `dist` / `.env`。
-也可以手动复制 `node_modules/mirabox-plugin-sdk/template`。
+也可以手动复制 `node_modules/mirabox-plugin-sdk/template`（记得把其中的 `gitignore` 改名为 `.gitignore`）。
 
 Node 后端位于 `src/node/index.ts`，Web 后端位于 `src/web/backend/`，PI 位于 `src/web/front/`，业务共享类型位于 `src/share/`。
-
-`references/` 是这些开发文档的正式来源，内容按技能的使用方式组织。SDK 仓库的 `docs/` 是同步出去的副本，方便使用 SDK 的人和工具直接阅读；同步方向是 `references/` → `docs/`，在 SDK 仓库执行：
-
-```sh
-npm run sync-docs
-npm run sync-docs -- --check   # 只校验
-```
 
 完整目录和开发流程见 `references/development-process.md`。修改已有插件时保留其结构，不重复复制模板。
 
@@ -59,7 +52,7 @@ npm run sync-docs -- --check   # 只校验
 
 ## 按任务读取参考文档
 
-新建插件先读 `development-process.md`；修改已有插件只读相关章节，不要求每次读完全部文档。交付前按 `checklist.md` 核对，并区分源码检查、虚拟宿主测试和真实设备验证；构建/安装按用户要求执行。
+新建插件先读 `development-process.md`；修改已有插件只读相关章节，不要求每次读完全部文档。交付前按 `checklist.md` 核对，并区分源码检查与真实设备验证；构建/安装按用户要求执行。
 
 | 场景 | 参考文档（位于 `references/`） |
 | --- | --- |
@@ -73,5 +66,4 @@ npm run sync-docs -- --check   # 只校验
 | Craft 能力差异、尺寸和 Node 兼容 | `craft-support.md` |
 | Craft 坐标与原生文件选择 | `qt-webchannel.md` |
 | SVG 图片与磁盘文件读取 | `host-file-access.md` |
-| 开发期虚拟宿主验证 | `virtual-host.md` |
 | 交付检查 | `checklist.md` |
