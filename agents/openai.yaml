@@ -1,0 +1,4 @@
+interface:
+  display_name: "MiraBox 插件开发"
+  short_description: "识别 Node、Web 和 C++ 后端，开发与验证双宿主插件"
+  default_prompt: "请用 $mirabox-plugin-builder 检查项目的宿主和后端，按当前 SDK 版本实现需求并验证插件。"

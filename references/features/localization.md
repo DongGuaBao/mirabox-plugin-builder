@@ -77,7 +77,7 @@ const text = window.i18n["刷新失败：{0}"];
 
 `window.i18n` 在连接建立前是 Proxy，缺翻译时返回 key 本身。因此不要用 `if (!window.i18n)` 判断：
 只在 `willAppear` / 首个事件之后使用；如果需要回退，判断取到的值是否仍等于 key（例如
-`const text = i18n["计数"]; if (text === "计数") text = "Count";`）。
+`let text = window.i18n["计数"]; if (text === "计数") text = "Count";`）。
 
 如果后端文本最终会显示给用户，也必须本地化；纯日志、协议字段和 settings key 不要翻译。
 

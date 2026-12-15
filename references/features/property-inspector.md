@@ -54,7 +54,6 @@ Vue 组件，根据 `Property.getCurrentActionName()` 路由到正确的 PI 页�
 
     // StreamDock WebSocket 建立且当前 action/settings 初始化完成后触发
     property.willAppear = function (data: StreamDockEvents.DidReceiveSettings) {
-        console.log(data.payload.settings);
         // 在这里执行依赖 settings、context 或后端 RPC 的初始化
     };
 
@@ -98,8 +97,7 @@ PI 首次收到 `didReceiveSettings` 时触发 `willAppear`，回调参数保留
 
 ## Settings 自动持久化
 
-`property.settings` 是 响应式对象。SDK 内部通过 `watch(settings, ..., { deep: true })`
-自动调用 `setSettings`，因此 **任何 `v-model` 绑定都会自动保存到 Stream Dock**。
+`property.settings` 是响应式对象。默认模式下，修改其中的普通业务字段会触发自动保存。Craft 的 `ActionGeometry` 由宿主回填，改尺寸要用[本地草稿和重绘请求](../hosts/craft.md)。
 
 ```vue
 <MiTextInput v-model="property.settings.url" />
@@ -110,7 +108,7 @@ PI 首次收到 `didReceiveSettings` 时触发 `willAppear`，回调参数保留
 
 （`Mi*` 组件从 `mirabox-plugin-sdk/ui` 导入。）
 
-`property.globalSettings` 同样是 响应式对象，绑定即自动持久化，跨所有按键共享。
+`property.globalSettings` 同样是响应式对象，绑定即自动持久化，跨所有按键共享。
 
 **默认不需要手动调用 setSettings。**
 
@@ -123,7 +121,7 @@ property.setSettingsSaveMode("manual");
 
 // 提交时
 property.saveSettings();          // 保存当前 property.settings
-property.saveSettings({ ... });   // 或显式传入快照
+property.saveSettings({ ...property.settings }); // 或显式传入已校验的快照
 ```
 
 注册前的保存请求会按 context 排队（同一 context 只保留最后一份），注册完成后自动补发。
@@ -148,7 +146,17 @@ const plugin = property.getPluginProxy(3000);
 const result2 = await plugin.refreshData({ force: true });
 ```
 
-完整的后端方法定义、异常/超时处理和子窗口 API 见 `rpc-and-subwindows.md`。
+`getPluginProxy(timeout)` 的超时单位为毫秒，省略时没有代理超时。用户操作应指定有限超时并捕获异常。`callPlugin` 的普通调用默认超时为 10 秒。
+
+后端只可调用 PI 显式注册的方法。在组件脚本中注册，卸载时注销。
+
+```ts
+import { onUnmounted } from "vue";
+const unregister = property.exposeRpc("readColor", () => property.settings.color);
+onUnmounted(unregister);
+```
+
+见[双向 RPC](../core/rpc.md)和 [StreamDock 子窗口](subwindows.md)。
 
 ## 国际化（i18n）
 
@@ -168,8 +176,7 @@ const result2 = await plugin.refreshData({ force: true });
 <div>{{ i18n["my-text"] }}</div>
 ```
 
-语言文件还负责宿主中的插件名、分类和 Action 名称；Node 后端读取到的数据形状也与 PI
-不同。完整结构、翻译脚本与验证流程见 [localization.md](localization.md)。
+语言文件还负责宿主中的插件名、分类和 Action 名称。Node 与 PI 都可以按 key 读取本地化文案。完整结构、翻译脚本与验证流程见[本地化](localization.md)。
 
 ## 内置模板的表单控件：优先使用 `Mi*` 组件库
 
@@ -276,7 +283,7 @@ import {
 - 宿主在 `didReceiveSettings` 时会把当前 X/Y 写进 settings，组件自动跟随显示 ——
   **宿主始终是坐标的事实来源**，调用方不写任何同步代码。
 - Craft 下方向键微调与组件拖动经 QtWebChannel 同步，已内置（输入框聚焦时不拦截）。
-- 非 Craft 环境自动退化为普通 X/Y 数字输入。详见 `qt-webchannel.md`。
+- 非 Craft 环境自动退化为普通 X/Y 数字输入。详见 [QtWebChannel](qt-webchannel.md)。
 
 ### 路径选择
 

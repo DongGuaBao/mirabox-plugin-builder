@@ -1,24 +1,28 @@
 # mirabox-plugin-builder
 
-用于开发 StreamDock 和 MiraBox Craft 插件的 Codex Skill。仓库包含开发约定与宿主事件参考；插件模板由 SDK 提供，技能内不再内置。
+用于 StreamDock 和 MiraBox Craft 插件的 Codex Skill。支持 Node.js、Web 和 C++ 后端，共用属性检查器。
 
-将仓库克隆到 Codex 的 `skills/mirabox-plugin-builder` 目录，或从 Release 下载 ZIP 并将其中的 `mirabox-plugin-builder` 文件夹放入 `skills` 目录。安装后可在对话中用 `$mirabox-plugin-builder` 指定此 Skill。
+将仓库克隆为 Codex 技能目录下的 `mirabox-plugin-builder` 文件夹，或解压 GitHub 的源码包并将包含 `SKILL.md` 的目录改为该名称。使用 `$mirabox-plugin-builder` 指定技能。
 
-创建插件时：
+## 检查现有项目
+
+在 Skill 根目录运行，脚本只读取 JSON 和检查文件，不执行插件代码。
+
+```sh
+node scripts/inspect-project.mjs /path/to/project --craft --platform darwin
+```
+
+## 创建插件
 
 ```sh
 mkdir com.example.myplugin.sdPlugin
 cd com.example.myplugin.sdPlugin
 npm init -y
-npm install mirabox-plugin-sdk
-npx mirabox-plugin-sdk copy-template .
+npm install github:DongGuaBao/mirabox-plugin-sdk
+npx --no-install mirabox-plugin-sdk copy-template .
 npm install
 ```
 
-> `references/` 是开发文档的正式来源；SDK 仓库的 `docs/` 由它同步生成
-> （在 SDK 仓库执行 `npm run sync-docs`）。
-> 模板的唯一源是 SDK 包里的 `template/`。
-
-- [Skill 入口](../SKILL.md)
-- [插件开发流程](../references/development-process.md)
-- [MiraBox 插件 SDK（含模板与文档）](https://github.com/DongGuaBao/mirabox-plugin-sdk)
+- [Skill 入口](../SKILL.md) · [创建与命名](../references/workflows/create.md) · [构建](../references/workflows/build.md) · [交付检查](../references/workflows/checklist.md)
+- [SDK、模板与示例](https://github.com/DongGuaBao/mirabox-plugin-sdk)提供接口定义和协议矩阵。使用当前项目安装的版本核对签名。
+- 在 Skill 仓库编辑 `references/` 中的指南。在 SDK 仓库执行 `npm run sync-docs` 同步到 `docs/guides/`，同时将模板的检测脚本同步到 Skill 的 `scripts/`。发布前使用 `npm run check:skills` 验证两侧内容。
