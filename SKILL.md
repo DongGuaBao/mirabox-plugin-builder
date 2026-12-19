@@ -1,6 +1,8 @@
 ---
 name: mirabox-plugin-builder
 description: 使用 mirabox-plugin-sdk 为 StreamDock 和 MiraBox Craft 创建、修改、打包或调试插件。支持 Node.js、Web 和 C++ 后端、属性检查器、按键、旋钮、Control Bar、Card 与 Craft 副屏。
+metadata:
+  version: "4.1.0"
 ---
 
 # MiraBox 插件开发
