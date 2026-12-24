@@ -18,10 +18,12 @@ node scripts/inspect-project.mjs /path/to/project --craft --platform darwin
 mkdir com.example.myplugin.sdPlugin
 cd com.example.myplugin.sdPlugin
 npm init -y
-npm install github:DongGuaBao/mirabox-plugin-sdk
+npm install mirabox-plugin-sdk
 npx --no-install mirabox-plugin-sdk copy-template .
 npm install
 ```
+
+npm 无法获取所需版本时，可将 SDK 安装命令替换为 `npm install github:DongGuaBao/mirabox-plugin-sdk#v4.1.1`。
 
 - [Skill 入口](../SKILL.md) · [创建与命名](../references/workflows/create.md) · [构建](../references/workflows/build.md) · [交付检查](../references/workflows/checklist.md)
 - [SDK、模板与示例](https://github.com/DongGuaBao/mirabox-plugin-sdk)提供接口定义和协议矩阵。使用当前项目安装的版本核对签名。
